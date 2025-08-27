@@ -1,0 +1,23 @@
+🤖 Smart Research Assistant
+
+📌 Tech Stack:
+1) Frontend/UI: Streamlit — lightweight, interactive research dashboard.
+2) Core Engine: Local LLaMA (GGUF via llama-cpp-python) — runs fully offline, no API costs.
+3) Agents:
+-> Research Agent → expands the query.
+-> Summarizer Agent → condenses into clear insights.
+4) Utilities:
+-> langdetect + pyspellchecker → multilingual support & typo handling.
+-> .env config → easily manage model path, tokens, temperature, etc.
+5) Storage: Local file outputs (outputs/) for text reports.
+6) Models: TinyLLaMA-1.1B-Chat (Q4_K_M) — CPU-friendly.
+
+🌍 Real-Life Uses:
+1) Education → Quick summaries of history, science, or philosophy topics for students.
+2) Research → Condense large or abstract topics into structured, bullet-point insights.
+3) Corporate Knowledge → Generate brief reports for decision-making without internet dependence.
+4) Writers/Bloggers → Idea expansion into research-backed summaries.
+5) NGOs & Rural Areas → AI assistant where internet/cloud APIs are not reliable.
+
+⚡ Why it’s cool?
+-> Unlike ChatGPT or cloud-based RAG, this project is 100% local → runs on CPU, customizable, multilingual, and private.

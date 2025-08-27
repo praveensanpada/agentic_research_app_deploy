@@ -1,0 +1,64 @@
+agentic_research_app/
+│
+├── app.py                # Streamlit UI
+├── agents/
+│   ├── research_agent.py # Collects info
+│   ├── summarizer_agent.py # Condenses info
+│   └── presenter_agent.py  # Outputs nicely
+├── requirements.txt
+└── README.md
+
+
+cd agentic_research_app
+
+python3 -m venv .agentic_research_venv
+source .agentic_research_venv/bin/activate
+
+pip install huggingface-hub==0.23.2
+
+pip install -r requirements.txt
+
+python - <<'PY'
+from huggingface_hub import snapshot_download
+snapshot_download(
+    repo_id="TheBloke/TinyLlama-1.1B-Chat-v1.0-GGUF",
+    local_dir="models/llm",
+    allow_patterns=["*Q4_K_M.gguf"],
+    local_dir_use_symlinks=False
+)
+print("✅ Downloaded TinyLlama GGUF to models/llm/")
+PY
+
+streamlit run app.py
+
+---
+
+## ✅ What You Get (Agentic Terms in action)
+- **Agents:** 3 lightweight classes that each “own” a subtask.
+- **Orchestration:** `app.py` coordinates the pipeline.
+- **Local LLM:** Fully offline via `llama-cpp-python`.
+- **Deterministic-ish:** Low temperature + short max tokens for crisp demos.
+
+If you want, I can add:
+- **Memory** (JSON vector store) so the agent remembers previous topics.
+- **Tool use** (e.g., a simple calculator/tool function the agent can call).
+- **Multi-agent debate** (Critic Agent reviews Summary and requests revisions).
+::contentReference[oaicite:0]{index=0}
+
+
+
+
+
+st.set_page_config(page_title="Smart Research Assistant", layout="centered")
+st.title("🤖 Smart Research Assistant")
+
+# Sidebar (read-only: reflect .env)
+st.sidebar.header("LLM (from .env)")
+for k in ("LLM_GGUF_PATH","LLM_CHAT_FORMAT","LLM_CTX","LLM_THREADS",
+          "LLM_MAX_TOKENS","LLM_TEMPERATURE","LLM_TOP_P","LLM_TOP_K","LLM_REPEAT_PENALTY"):
+    st.sidebar.write(f"{k}:", os.getenv(k, "(unset)"))
+st.sidebar.write("DISAMBIGUATE:", os.getenv("DISAMBIGUATE","true"))
+
+# Main UI: ONLY Topic input + Run
+topic = st.text_input("Enter a topic", "Sports in life")
+run = st.button("Search")
